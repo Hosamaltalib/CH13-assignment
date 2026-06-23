@@ -1,7 +1,13 @@
 FROM php:8.2-apache
 
-# Install PDO MySQL extension
-RUN docker-php-ext-install pdo_mysql
+# Install required system packages for Composer (unzip, libzip-dev)
+RUN apt-get update && apt-get install -y \
+    unzip \
+    libzip-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install PHP extensions (PDO MySQL and Zip)
+RUN docker-php-ext-install pdo_mysql zip
 
 # Install Composer
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
